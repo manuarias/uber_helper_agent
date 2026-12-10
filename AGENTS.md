@@ -10,7 +10,7 @@ small retrieval layer. Single-user, self-hosted.
 
 ## Stack
 
-- Python 3.12, dependencies managed with `uv`
+- Python 3.14, dependencies managed with `uv`
 - FastAPI (HTTP) + aiogram (Telegram)
 - LLM access via OpenAI-compatible API, tool calling + structured outputs
 - SQLite + sqlite-vec for retrieval
@@ -71,19 +71,60 @@ against a local model and a hosted one.
 
 ## Branching
 
-Gitflow, single developer for now. Two long-lived branches: `main` and `develop`.
+Gitflow, single developer for now. Two long-lived branches: `main` and
+`develop`.
 
 - `main` is production. It only receives merges from `release/*` and
   `hotfix/*`, and every commit on it is tagged. Never commit to it directly.
 - `develop` is the integration branch and the base for all new work.
   It must always build and pass tests.
-- `feature/<slug>` branches off `develop` and merges back into `develop`.
-  Keep it under a week; delete it after merge.
+
+### Work branches
+
+A work branch is one work unit: the smallest change that adds a capability,
+fixes a defect, or changes tooling, together with the tests and docs that
+prove it. It branches off `develop`, merges back into `develop`, and is
+deleted after the merge.
+
+Name it `type/<slug>`, matching
+`^(feat|fix|refactor|docs|chore|test)/[a-z0-9._-]+$`:
+
+| Type | Use for |
+| --- | --- |
+| `feat/<slug>` | A new capability of the app |
+| `fix/<slug>` | A defect in existing behavior |
+| `refactor/<slug>` | Same behavior, better structure |
+| `docs/<slug>` | Documentation only |
+| `chore/<slug>` | Tooling, dependencies, scaffolding |
+| `test/<slug>` | Test-only work |
+
+The `slug` names what the app gains when the branch merges
+(`feat/earnings-per-session-cli`), not the phase of the plan that produced it
+(`feature/week1-env` is wrong). It doubles as the PR title.
+
+- One branch, one unit. Never mix a capability with unrelated tooling or an
+  unrelated fix.
+- Tests and docs of the behavior travel in the same branch, never as a
+  follow-up.
+- Every commit on the branch leaves the repo building and passing tests.
+- Under a week is a ceiling, not a target: it exists to keep the diff
+  reviewable, around 400 authored changed lines. A unit that does not fit is
+  not a unit — split it by capability, not by day. Several branches in one
+  day, or one branch across two days, are both normal.
+
+### Release branches
+
+`release/` and `hotfix/` are exempt from the `type/` vocabulary: they mark
+points in the release cycle, not capabilities.
+
 - `release/<version>` branches off `develop` when the scope for a version
   is closed. Only fixes, version bump and changelog land there — no new
   features. It lives hours, not weeks.
 - `hotfix/<version>` branches off the tag on `main`, fixes production, and
   merges into both `main` and `develop`.
+
+### Merging
+
 - Merge with `--no-ff` so branch topology stays visible. Do not squash:
   it destroys the merge base that the release/hotfix merge-backs rely on.
 - Tag on `main` after merging a release or hotfix: annotated, semver
