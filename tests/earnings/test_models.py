@@ -119,7 +119,7 @@ def test_net_income_per_hour_zero_hours():
         end_time=time(18, 0),
     )
 
-    assert session.net_income_per_hour == Decimal("0.0")
+    assert session.net_income_per_hour == None
 
 
 def test_net_income_per_km():
@@ -145,7 +145,7 @@ def test_net_income_per_km_zero_distance():
         revenue=Decimal("30000.0"),
     )
 
-    assert session.net_income_per_km == Decimal("0.0")
+    assert session.net_income_per_km == None
 
 
 def test_revenue_per_trip():
@@ -173,7 +173,7 @@ def test_revenue_per_trip_zero_trips():
         trips=None,
     )
 
-    assert session.revenue_per_trip == Decimal("0.0")
+    assert session.revenue_per_trip == None
 
 
 def test_trips_per_hour():
@@ -203,7 +203,7 @@ def test_trips_per_hour_zero_hours():
         end_time=time(18, 0),
     )
 
-    assert session.trips_per_hour == Decimal("0.0")
+    assert session.trips_per_hour == None
 
 
 def test_trips_per_hour_zero_trips():
@@ -219,4 +219,4 @@ def test_trips_per_hour_zero_trips():
         end_time=time(18, 0),
     )
 
-    assert session.trips_per_hour == Decimal("0.0")
+    assert session.trips_per_hour == None
