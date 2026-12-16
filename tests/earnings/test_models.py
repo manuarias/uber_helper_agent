@@ -66,3 +66,157 @@ def test_total_cost():
     )
 
     assert session.total_cost == Decimal("17526.43750")
+
+
+def test_net_income():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+    )
+
+    assert session.net_income == Decimal("12473.56250")
+
+
+def test_net_income_negative_result():
+    session = make_session(
+        distance_km=200.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+    )
+
+    assert session.net_income == Decimal("-14072.91250")
+
+
+def test_net_income_per_hour():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+    )
+
+    assert session.net_income_per_hour == Decimal("3563.87500")
+
+
+def test_net_income_per_hour_zero_hours():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+        start_time=time(18, 0),
+        end_time=time(18, 0),
+    )
+
+    assert session.net_income_per_hour == Decimal("0.0")
+
+
+def test_net_income_per_km():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+    )
+
+    assert session.net_income_per_km == Decimal("160.9491935483870967741935484")
+
+
+def test_net_income_per_km_zero_distance():
+    session = make_session(
+        distance_km=0.0,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+    )
+
+    assert session.net_income_per_km == Decimal("0.0")
+
+
+def test_revenue_per_trip():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+        trips=5,
+    )
+
+    assert session.revenue_per_trip == Decimal("6000.0")
+
+
+def test_revenue_per_trip_zero_trips():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+        trips=None,
+    )
+
+    assert session.revenue_per_trip == Decimal("0.0")
+
+
+def test_trips_per_hour():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+        trips=10,
+    )
+
+    assert session.trips_per_hour == Decimal("2.857142857142857142857142857")
+
+
+def test_trips_per_hour_zero_hours():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+        trips=10,
+        start_time=time(18, 0),
+        end_time=time(18, 0),
+    )
+
+    assert session.trips_per_hour == Decimal("0.0")
+
+
+def test_trips_per_hour_zero_trips():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+        trips=None,
+        start_time=time(18, 0),
+        end_time=time(18, 0),
+    )
+
+    assert session.trips_per_hour == Decimal("0.0")

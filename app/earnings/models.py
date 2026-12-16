@@ -44,3 +44,33 @@ class Session(BaseModel):
     @property
     def total_cost(self) -> Decimal:
         return self.fuel_cost + self.other_expenses + self.provision
+
+    @property
+    def net_income(self) -> Decimal:
+        return self.revenue - self.total_cost
+
+    @property
+    def net_income_per_hour(self) -> Decimal:
+        if self.hours == Decimal("0.0"):
+            return Decimal("0.0")
+        return self.net_income / self.hours
+
+    @property
+    def net_income_per_km(self) -> Decimal:
+        if self.distance_km == 0.0:
+            return Decimal("0.0")
+        return self.net_income / Decimal(str(self.distance_km))
+
+    @property
+    def revenue_per_trip(self) -> Decimal:
+        if self.trips is None or self.trips == 0:
+            return Decimal("0.0")
+        return self.revenue / Decimal(str(self.trips))
+
+    @property
+    def trips_per_hour(self) -> Decimal:
+        if self.hours == Decimal("0.0"):
+            return Decimal("0.0")
+        if self.trips is None:
+            return Decimal("0.0")
+        return Decimal(str(self.trips)) / self.hours
