@@ -40,3 +40,29 @@ def test_hours_session_crossing_midnight():
 def test_session_reject_unknown_fields():
     with raises(ValidationError):
         make_session(extra_field="x")
+
+
+def test_fuel_liters():
+    session = make_session(distance_km=50.0, fuel_consumption_l_100km=10.0)
+    assert session.fuel_liters == 5.0
+
+
+def test_fuel_cost():
+    session = make_session(
+        distance_km=50.0,
+        fuel_consumption_l_100km=10.3,
+        fuel_price_per_liter=Decimal("2225.0"),
+    )
+    assert session.fuel_cost == Decimal("11458.75")
+
+
+def test_total_cost():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+    )
+
+    assert session.total_cost == Decimal("17526.43750")
