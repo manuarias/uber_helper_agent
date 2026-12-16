@@ -162,7 +162,7 @@ def test_revenue_per_trip():
     assert session.revenue_per_trip == Decimal("6000.0")
 
 
-def test_revenue_per_trip_zero_trips():
+def test_revenue_per_trip_without_trips():
     session = make_session(
         distance_km=77.5,
         fuel_consumption_l_100km=9.7,
@@ -215,8 +215,6 @@ def test_trips_per_hour_zero_trips():
         provision=Decimal("500.0"),
         revenue=Decimal("30000.0"),
         trips=None,
-        start_time=time(18, 0),
-        end_time=time(18, 0),
     )
 
     assert session.trips_per_hour == None
