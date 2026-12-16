@@ -119,7 +119,7 @@ def test_net_income_per_hour_zero_hours():
         end_time=time(18, 0),
     )
 
-    assert session.net_income_per_hour == None
+    assert session.net_income_per_hour is None
 
 
 def test_net_income_per_km():
@@ -173,7 +173,21 @@ def test_revenue_per_trip_without_trips():
         trips=None,
     )
 
-    assert session.revenue_per_trip == None
+    assert session.revenue_per_trip is None
+
+
+def test_revenue_per_trip_zero_trips():
+    session = make_session(
+        distance_km=77.5,
+        fuel_consumption_l_100km=9.7,
+        fuel_price_per_liter=Decimal("2225.0"),
+        other_expenses=Decimal("300.0"),
+        provision=Decimal("500.0"),
+        revenue=Decimal("30000.0"),
+        trips=0,
+    )
+
+    assert session.revenue_per_trip is None
 
 
 def test_trips_per_hour():
@@ -203,7 +217,7 @@ def test_trips_per_hour_zero_hours():
         end_time=time(18, 0),
     )
 
-    assert session.trips_per_hour == None
+    assert session.trips_per_hour is None
 
 
 def test_trips_per_hour_zero_trips():
@@ -217,4 +231,4 @@ def test_trips_per_hour_zero_trips():
         trips=None,
     )
 
-    assert session.trips_per_hour == None
+    assert session.trips_per_hour is None
