@@ -145,7 +145,7 @@ def test_net_income_per_km_zero_distance():
         revenue=Decimal("30000.0"),
     )
 
-    assert session.net_income_per_km == None
+    assert session.net_income_per_km is None
 
 
 def test_revenue_per_trip():
